@@ -78,14 +78,14 @@ ai-adflow/
 │
 ├── ai_adflow/
 │   ├── __init__.py
-│   ├── config.py              # Load all runtime settings from .env
+│   ├── config.py              # Loads runtime settings from .env
 │   ├── exceptions.py
 │   ├── logging_utils.py
 │   ├── schemas.py             # ProductProfile / GenerationPlan / QualityReport
 │   ├── utils_io.py
 │   ├── product_analyzer.py    # Multimodal product parsing → product_profile.json
-│   ├── copywriter.py          # Three copy variants + multiple prompt types
-│   ├── image_generator.py     # OpenAI image generation/editing
+│   ├── copywriter.py          # Three copy variants and multiple prompt types
+│   ├── image_generator.py     # OpenAI image generation and editing
 │   ├── video_generator.py     # Video stage entry point
 │   ├── audio_generator.py     # TTS voiceover generation
 │   ├── assembler.py           # Poster text/logo overlay and video composition
@@ -103,8 +103,8 @@ ai-adflow/
 │   └── adflow/                # Optional static demo assets
 │
 ├── examples/                  # Demo inputs; run_demo creates kettle.png if missing
-├── uploads/                   # Uploaded files at runtime
-├── outputs/                   # Generated outputs at runtime
+├── uploads/                   # Runtime upload directory
+├── outputs/                   # Runtime output directory
 │
 ├── app.py                     # Render-compatible FastAPI web app
 ├── main.py                    # Original FastAPI POST /generate entry point
@@ -200,7 +200,7 @@ Then open:
 http://127.0.0.1:8080/
 ```
 
-The web interface allows the user to upload a product image and run the Project1 AI-AdFlow pipeline through the browser.
+The web interface allows the user to upload a product image and run the AI-AdFlow pipeline through the browser.
 
 ---
 
@@ -236,27 +236,6 @@ Fields:
 
 ---
 
-## Web App Endpoint
-
-The deployed web app uses:
-
-```text
-POST /api/generate
-```
-
-This endpoint is used by `static/script.js`.
-
-It accepts:
-
-| Field | Required | Description |
-|------|----------|-------------|
-| `image` | Yes | Uploaded product image |
-| `product_name` | No | Product name shown in the interface |
-
-The backend saves the uploaded image, calls `run_demo.py`, and returns generated output file URLs to the frontend.
-
----
-
 ## Cost-Saver Mode
 
 Cost-Saver mode is controlled by:
@@ -267,7 +246,7 @@ COST_SAVER_MODE=true
 
 This mode is recommended for the deployed online demo because it reduces API cost, waiting time, and the risk of server timeout.
 
-In `config.py`, Cost-Saver mode forces or encourages the following behaviour:
+In `config.py`, Cost-Saver mode forces or encourages the following behavior:
 
 - TTS and BGM are disabled.
 - Sora video generation is disabled by default when unset.
@@ -474,7 +453,7 @@ The Render free tier may be slow, especially on the first visit.
 
 Video generation can take a long time and may cause timeout issues in online deployment. For this reason, the deployed demo is recommended to run in Cost-Saver mode with video generation disabled.
 
-The full local Project1 pipeline can still support video generation when the environment is configured correctly.
+The full local AI-AdFlow pipeline can still support video generation when the environment is configured correctly.
 
 ---
 
